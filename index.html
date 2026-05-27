@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOCKED IN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <div class="logo">LOCKED<span>IN</span></div>
+      <div class="header-right">
+        <div class="streak-badge" id="streak-display">
+          <span class="streak-fire">🔥</span>
+          <span id="streak-count">0</span>
+          <span class="streak-label">day streak</span>
+        </div>
+        <button class="settings-btn" id="settings-btn" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="dashboard">
+        <span class="tab-icon">◈</span>
+        <span class="tab-label">Dashboard</span>
+      </button>
+      <button class="tab-btn" data-tab="mind">
+        <span class="tab-icon">◎</span>
+        <span class="tab-label">Mind</span>
+      </button>
+      <button class="tab-btn" data-tab="body">
+        <span class="tab-icon">◉</span>
+        <span class="tab-label">Body</span>
+      </button>
+      <button class="tab-btn" data-tab="knowledge">
+        <span class="tab-icon">◆</span>
+        <span class="tab-label">Knowledge</span>
+      </button>
+      <button class="tab-btn" data-tab="money">
+        <span class="tab-icon">◇</span>
+        <span class="tab-label">Money</span>
+      </button>
+      <button class="tab-btn" data-tab="coach">
+        <span class="tab-icon">◑</span>
+        <span class="tab-label">Coach</span>
+      </button>
+    </nav>
+
+    <main id="main-content"></main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settings-modal" style="display:none;">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Settings</h2>
+        <button class="modal-close" id="settings-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="setting-name" placeholder="What do they call you?">
+        </div>
+        <div class="form-group">
+          <label>Anthropic API Key <span class="label-hint">(for AI Coach)</span></label>
+          <input type="password" id="setting-apikey" placeholder="sk-ant-...">
+          <p class="input-hint">Stored locally on your device only. Required to use the Coach tab.</p>
+        </div>
+        <div class="form-group">
+          <label>Monthly Income Goal ($)</label>
+          <input type="number" id="setting-income-goal" placeholder="e.g. 10000">
+        </div>
+        <button class="btn btn-primary" id="settings-save">Save Settings</button>
+        <div class="danger-zone">
+          <button class="btn btn-danger" id="reset-data">Reset All Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
