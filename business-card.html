@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onyx Car Detailing — Business Card</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    gap: 40px;
+    padding: 40px 20px;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .label {
+    color: #555;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  /* ── Card base ────────────────────────────────────── */
+  .card {
+    width: 1008px;
+    height: 576px;
+    border-radius: 18px;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.06),
+      0 30px 80px rgba(0,0,0,0.9),
+      0 10px 30px rgba(0,0,0,0.6);
+  }
+
+  /* ── FRONT ────────────────────────────────────────── */
+  .card-front {
+    background: #060606;
+  }
+
+  /* Noise texture overlay */
+  .card-front::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    z-index: 0;
+  }
+
+  /* Gold top border line */
+  .card-front::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #c9a84c, #f5d98d, #c9a84c, transparent);
+    z-index: 2;
+  }
+
+  /* Subtle radial glow center */
+  .front-glow {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.04) 0%, transparent 70%);
+    z-index: 1;
+  }
+
+  /* Gem / diamond mark */
+  .gem-mark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    opacity: 0.04;
+  }
+  .gem-mark svg { width: 320px; height: 320px; }
+
+  /* Front content */
+  .front-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+    gap: 0;
+  }
+
+  .brand-gem {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 18px;
+  }
+
+  .brand-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 72px;
+    font-weight: 800;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    background: linear-gradient(
+      180deg,
+      #e8d5a3 0%,
+      #f5e6b8 20%,
+      #c9a84c 40%,
+      #f5d98d 55%,
+      #b8892e 70%,
+      #f0d070 85%,
+      #c9a84c 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 10px;
+    text-indent: 0.28em; /* compensate letter-spacing */
+  }
+
+  .divider-line {
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.6), transparent);
+    margin: 12px 0;
+  }
+
+  .brand-tagline {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    text-indent: 0.45em;
+  }
+
+  /* Corner accent lines */
+  .corner {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    z-index: 3;
+  }
+  .corner::before, .corner::after {
+    content: '';
+    position: absolute;
+    background: linear-gradient(90deg, #c9a84c, #f5d98d);
+    opacity: 0.5;
+  }
+  .corner::before { width: 100%; height: 1px; }
+  .corner::after  { width: 1px; height: 100%; }
+  .corner-tl { top: 24px; left: 28px; }
+  .corner-tr { top: 24px; right: 28px; transform: scaleX(-1); }
+  .corner-bl { bottom: 24px; left: 28px; transform: scaleY(-1); }
+  .corner-br { bottom: 24px; right: 28px; transform: scale(-1); }
+
+  /* ── BACK ─────────────────────────────────────────── */
+  .card-back {
+    background: #060606;
+  }
+
+  .card-back::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #0e0e0e 0%, #060606 50%, #0a0a0a 100%);
+    z-index: 0;
+  }
+
+  /* Side gold accent bar */
+  .back-bar {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, transparent, #c9a84c, #f5d98d, #c9a84c, transparent);
+    z-index: 2;
+  }
+
+  /* Top/bottom gold lines */
+  .card-back::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #c9a84c, #f5d98d, #c9a84c, transparent);
+    z-index: 2;
+  }
+
+  .back-bottom-line {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+    z-index: 2;
+  }
+
+  .back-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px 72px 48px 80px;
+    z-index: 3;
+    gap: 0;
+  }
+
+  /* Watermark brand on back */
+  .back-watermark {
+    position: absolute;
+    right: 56px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 96px;
+    letter-spacing: 0.1em;
+    color: rgba(201,168,76,0.04);
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    user-select: none;
+    z-index: 1;
+  }
+
+  .back-brand-small {
+    margin-bottom: 28px;
+  }
+  .back-brand-small .back-brand-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #c9a84c, #f5d98d, #c9a84c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .back-brand-small .back-brand-sub {
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-top: 3px;
+    text-indent: 0.35em;
+  }
+
+  .contact-divider {
+    width: 48px;
+    height: 1px;
+    background: linear-gradient(90deg, #c9a84c, transparent);
+    margin-bottom: 24px;
+  }
+
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .contact-icon {
+    width: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-icon svg {
+    fill: none;
+    stroke: #c9a84c;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    width: 16px;
+    height: 16px;
+    opacity: 0.8;
+  }
+  .contact-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 0.04em;
+  }
+  .contact-text.placeholder {
+    color: rgba(255,255,255,0.4);
+    font-style: italic;
+  }
+
+  /* ── Print ────────────────────────────────────────── */
+  @media print {
+    body { background: white; gap: 0; padding: 0; }
+    .label { display: none; }
+    .card {
+      width: 3.5in;
+      height: 2in;
+      border-radius: 0;
+      box-shadow: none;
+      page-break-after: always;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="label">— FRONT —</div>
+<div class="card card-front">
+  <div class="front-glow"></div>
+
+  <!-- Large watermark gem shape -->
+  <div class="gem-mark">
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="50,5 90,30 90,70 50,95 10,70 10,30" stroke="#c9a84c" stroke-width="0.5" fill="rgba(201,168,76,0.05)"/>
+      <polygon points="50,15 80,32 80,68 50,85 20,68 20,32" stroke="#c9a84c" stroke-width="0.3" fill="none"/>
+      <line x1="50" y1="5" x2="50" y2="95" stroke="#c9a84c" stroke-width="0.2" opacity="0.5"/>
+      <line x1="10" y1="30" x2="90" y2="70" stroke="#c9a84c" stroke-width="0.2" opacity="0.5"/>
+      <line x1="90" y1="30" x2="10" y2="70" stroke="#c9a84c" stroke-width="0.2" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <!-- Corner accents -->
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+
+  <!-- Main content -->
+  <div class="front-content">
+    <!-- Gem icon -->
+    <svg class="brand-gem" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="22,2 40,13 40,31 22,42 4,31 4,13" fill="url(#gemGrad)" opacity="0.9"/>
+      <polygon points="22,8 35,15 35,29 22,36 9,29 9,15" fill="none" stroke="url(#gemGrad2)" stroke-width="0.8"/>
+      <line x1="22" y1="2" x2="22" y2="42" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
+      <line x1="4" y1="13" x2="40" y2="31" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
+      <line x1="40" y1="13" x2="4" y2="31" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
+      <defs>
+        <linearGradient id="gemGrad" x1="0" y1="0" x2="44" y2="44">
+          <stop offset="0%" stop-color="#e8d5a3"/>
+          <stop offset="40%" stop-color="#c9a84c"/>
+          <stop offset="70%" stop-color="#f5d98d"/>
+          <stop offset="100%" stop-color="#b8892e"/>
+        </linearGradient>
+        <linearGradient id="gemGrad2" x1="0" y1="0" x2="44" y2="44">
+          <stop offset="0%" stop-color="#f5d98d" stop-opacity="0.6"/>
+          <stop offset="100%" stop-color="#c9a84c" stop-opacity="0.3"/>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <div class="brand-name">ONYX</div>
+    <div class="divider-line"></div>
+    <div class="brand-tagline">Premium Car Detailing</div>
+  </div>
+</div>
+
+
+<div class="label">— BACK —</div>
+<div class="card card-back">
+  <div class="back-bar"></div>
+  <div class="back-bottom-line"></div>
+  <div class="back-watermark">ONYX</div>
+
+  <div class="back-content">
+    <div class="back-brand-small">
+      <div class="back-brand-name">ONYX</div>
+      <div class="back-brand-sub">Premium Car Detailing</div>
+    </div>
+
+    <div class="contact-divider"></div>
+
+    <div class="contact-list">
+      <!-- Phone -->
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.06 2.18 2 2 0 012.03 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <span class="contact-text placeholder">(555) 000-0000</span>
+      </div>
+
+      <!-- Email -->
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <span class="contact-text placeholder">info@onyxdetailing.com</span>
+      </div>
+
+      <!-- Instagram -->
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>
+        <span class="contact-text placeholder">@onyxdetailing</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p style="color:#444;font-size:11px;letter-spacing:0.1em;margin-top:10px;text-align:center;">
+  EDIT THE PLACEHOLDER INFO · THEN PRINT OR SCREENSHOT
+</p>
+
+</body>
+</html>
