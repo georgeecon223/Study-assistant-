@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parlay Tracker - NBA Finals Game 5</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0a0a0f;
+      color: #e0e0e0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px 0 16px;
+    }
+
+    header h1 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #fff;
+    }
+
+    header p {
+      font-size: 0.8rem;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    .payout-banner {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      border: 1px solid #2a2a4a;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      margin: 12px 0 20px;
+    }
+
+    .payout-banner .wager {
+      font-size: 0.75rem;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .payout-banner .to-win {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #00d4aa;
+      margin: 4px 0;
+    }
+
+    .payout-banner .odds {
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    .progress-bar-wrap {
+      background: #1a1a1a;
+      border-radius: 99px;
+      height: 8px;
+      margin: 16px 0 8px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #00d4aa, #00a8ff);
+      transition: width 0.5s ease;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .status-summary {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .status-chip {
+      flex: 1;
+      text-align: center;
+      padding: 10px 4px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .chip-pending { background: #1e1e1e; color: #888; border: 1px solid #2a2a2a; }
+    .chip-hit { background: #0d2e1f; color: #00d4aa; border: 1px solid #00d4aa44; }
+    .chip-bust { background: #2e0d0d; color: #ff4444; border: 1px solid #ff444444; }
+
+    .chip-count { font-size: 1.4rem; font-weight: 800; display: block; }
+
+    .legs-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .leg {
+      background: #111118;
+      border: 1px solid #222;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.3s;
+    }
+
+    .leg.hit { border-color: #00d4aa44; background: #0a1f18; }
+    .leg.bust { border-color: #ff444444; background: #1a0a0a; opacity: 0.6; }
+
+    .leg-num {
+      font-size: 0.65rem;
+      color: #444;
+      min-width: 18px;
+      text-align: right;
+    }
+
+    .leg-info { flex: 1; }
+
+    .leg-player {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #ddd;
+    }
+
+    .leg-prop {
+      font-size: 0.72rem;
+      color: #666;
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .leg-stat {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #aaa;
+      min-width: 40px;
+      text-align: right;
+    }
+
+    .leg.hit .leg-stat { color: #00d4aa; }
+    .leg.bust .leg-stat { color: #ff4444; }
+
+    .status-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-pending { background: #222; color: #555; }
+    .btn-hit { background: #00d4aa22; color: #00d4aa; }
+    .btn-bust { background: #ff444422; color: #ff4444; }
+
+    .action-buttons {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .action-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: none;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-mark-hit { background: #00d4aa22; color: #00d4aa; border: 1px solid #00d4aa44; }
+    .btn-mark-hit:hover { background: #00d4aa44; }
+    .btn-mark-bust { background: #ff444422; color: #ff4444; border: 1px solid #ff444444; }
+    .btn-mark-bust:hover { background: #ff444444; }
+    .btn-reset { background: #22222233; color: #666; border: 1px solid #333; }
+    .btn-reset:hover { background: #333; }
+
+    .bust-banner {
+      display: none;
+      background: #2e0d0d;
+      border: 1px solid #ff4444;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      margin: 16px 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ff4444;
+    }
+
+    .win-banner {
+      display: none;
+      background: #0d2e1f;
+      border: 1px solid #00d4aa;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      margin: 16px 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #00d4aa;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #444;
+      margin: 16px 0 8px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.7rem;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>NBA Finals — Game 5</h1>
+  <p>Knicks vs Spurs &nbsp;·&nbsp; 18-Leg Same Game Parlay</p>
+</header>
+
+<div class="payout-banner">
+  <div class="wager">$100 Wager &nbsp;·&nbsp; +14634</div>
+  <div class="to-win" id="to-win">$14,634.00</div>
+  <div class="odds">Potential Payout</div>
+</div>
+
+<div id="bust-banner" class="bust-banner">Parlay Busted. Better luck next time.</div>
+<div id="win-banner" class="win-banner">ALL LEGS HIT. $14,634 IS YOURS.</div>
+
+<div class="progress-bar-wrap">
+  <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+</div>
+<div class="progress-label">
+  <span id="progress-text">0 / 18 legs hit</span>
+  <span id="progress-pct">0%</span>
+</div>
+
+<div class="status-summary">
+  <div class="status-chip chip-pending">
+    <span class="chip-count" id="count-pending">18</span>
+    Pending
+  </div>
+  <div class="status-chip chip-hit">
+    <span class="chip-count" id="count-hit">0</span>
+    Hit
+  </div>
+  <div class="status-chip chip-bust">
+    <span class="chip-count" id="count-bust">0</span>
+    Bust
+  </div>
+</div>
+
+<div class="section-label">Points</div>
+<div class="legs-list" id="legs-list"></div>
+
+<footer>Tap Hit / Bust to update each leg as the game goes on</footer>
+
+<script>
+  const legs = [
+    { id: 1,  player: "Julian Champagnie",   prop: "5+ Points",       team: "SAS" },
+    { id: 2,  player: "Jalen Brunson",        prop: "Over 27.5 Points", team: "NYK" },
+    { id: 3,  player: "OG Anunoby",           prop: "Over 18.5 Points", team: "NYK" },
+    { id: 4,  player: "Devin Vassell",        prop: "1+ Made Threes",  team: "SAS" },
+    { id: 5,  player: "Victor Wembanyama",    prop: "1+ Made Threes",  team: "SAS" },
+    { id: 6,  player: "Luke Kornet",          prop: "Over 1.5 Rebounds", team: "NYK" },
+    { id: 7,  player: "Dylan Harper",         prop: "Over 1.5 Made Threes", team: "SAS" },
+    { id: 8,  player: "OG Anunoby",           prop: "2+ Made Threes",  team: "NYK" },
+    { id: 9,  player: "Jalen Brunson",        prop: "2+ Made Threes",  team: "NYK" },
+    { id: 10, player: "Devin Vassell",        prop: "2+ Assists",      team: "SAS" },
+    { id: 11, player: "OG Anunoby",           prop: "Over 1.5 Assists", team: "NYK" },
+    { id: 12, player: "Dylan Harper",         prop: "2+ Assists",      team: "SAS" },
+    { id: 13, player: "Mikal Bridges",        prop: "2+ Assists",      team: "NYK" },
+    { id: 14, player: "Victor Wembanyama",    prop: "2+ Assists",      team: "SAS" },
+    { id: 15, player: "Devin Vassell",        prop: "4+ Rebounds",     team: "SAS" },
+    { id: 16, player: "Karl-Anthony Towns",   prop: "6+ Rebounds",     team: "NYK" },
+    { id: 17, player: "Josh Hart",            prop: "6+ Rebounds",     team: "NYK" },
+    { id: 18, player: "Jalen Brunson",        prop: "2+ Assists",      team: "NYK" },
+  ];
+
+  const STORAGE_KEY = "parlay_g5_2026";
+
+  function loadState() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    } catch { return {}; }
+  }
+
+  function saveState(state) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  let state = loadState();
+
+  function getStatus(id) {
+    return state[id] || "pending";
+  }
+
+  function setStatus(id, status) {
+    state[id] = status;
+    saveState(state);
+    render();
+  }
+
+  function render() {
+    const list = document.getElementById("legs-list");
+    list.innerHTML = "";
+
+    let hits = 0, busts = 0, pending = 0;
+
+    legs.forEach(leg => {
+      const status = getStatus(leg.id);
+      if (status === "hit") hits++;
+      else if (status === "bust") busts++;
+      else pending++;
+
+      const el = document.createElement("div");
+      el.className = `leg ${status}`;
+
+      const teamColor = leg.team === "NYK" ? "#006BB6" : "#C4CED4";
+
+      el.innerHTML = `
+        <span class="leg-num">${leg.id}</span>
+        <div class="leg-info">
+          <div class="leg-player">${leg.player} <span style="font-size:0.65rem;color:${teamColor};font-weight:700">${leg.team}</span></div>
+          <div class="leg-prop">${leg.prop}</div>
+        </div>
+        <div class="action-buttons">
+          ${status !== "hit" ? `<button class="action-btn btn-mark-hit" onclick="setStatus(${leg.id}, 'hit')">Hit</button>` : ""}
+          ${status !== "bust" ? `<button class="action-btn btn-mark-bust" onclick="setStatus(${leg.id}, 'bust')">Bust</button>` : ""}
+          ${status !== "pending" ? `<button class="action-btn btn-reset" onclick="setStatus(${leg.id}, 'pending')">↩</button>` : ""}
+        </div>
+      `;
+
+      list.appendChild(el);
+    });
+
+    // Update counters
+    document.getElementById("count-hit").textContent = hits;
+    document.getElementById("count-bust").textContent = busts;
+    document.getElementById("count-pending").textContent = pending;
+
+    // Progress
+    const pct = Math.round((hits / 18) * 100);
+    document.getElementById("progress-bar").style.width = pct + "%";
+    document.getElementById("progress-text").textContent = `${hits} / 18 legs hit`;
+    document.getElementById("progress-pct").textContent = pct + "%";
+
+    // Banners
+    document.getElementById("bust-banner").style.display = busts > 0 ? "block" : "none";
+    document.getElementById("win-banner").style.display = hits === 18 ? "block" : "none";
+  }
+
+  render();
+</script>
+
+</body>
+</html>
